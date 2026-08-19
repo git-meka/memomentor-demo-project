@@ -1,0 +1,21 @@
+name: Memory Analysis
+
+on: [push, pull_request]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build firmware
+        run: make all                              # ← ADAPTER : sa vraie commande de build
+
+      - name: Analyser avec Memomentor
+        id: memomentor
+        uses: git-meka/memomentor-action@v1
+        with:
+          elf_path: build/firmware.elf              # ← ADAPTER : le vrai chemin de son .elf
+
+      - name: Afficher le rapport
+        run: echo '${{ steps.memomentor.outputs.json }}'
